@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find a Doctor — Mayo Clinic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<!-- <div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="#">Patient Portal</a>
+      <a href="#">Give to Mayo Clinic</a>
+      <a href="#">Medical Professionals</a>
+    </div>
+    <div class="top-bar-right">
+      <span><span class="live-dot"></span>&nbsp;Open Now</span>
+      <a href="tel:+15072842511">📞 507-284-2511</a>
+      <a href="appointment.html" class="emergency-btn">📅 Book Appointment</a>
+    </div>
+  </div>
+</div> -->
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-shield"></div>
+        <div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="departments.html">Departments</a>
+        <a href="doctors.html" class="active">Find a Doctor</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="reception.html">Reception</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-search">🔍</button>
+        <a href="appointment.html" class="btn-appt">📅 Book Now</a>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="departments.html">🏥 Departments</a>
+    <a href="doctors.html">👨‍⚕️ Find a Doctor</a>
+    <a href="appointment.html">📅 Appointments</a>
+    <a href="reception.html">🛎 Reception</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">✉️ Contact</a>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <h1>👨‍⚕️ Find a Doctor</h1>
+    <p>Search our directory of 4,500+ board-certified physicians and specialists to find the right care for you.</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <nav><a href="index.html">Home</a><span>›</span><span class="current">Find a Doctor</span></nav>
+  </div>
+</div>
+
+<!-- SEARCH BAR -->
+<section style="padding:40px 0;background:var(--bg-light);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div style="background:var(--bg-white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="flex:1;min-width:200px;">
+        <label style="font-size:0.85rem;font-weight:600;color:var(--text-dark);display:block;margin-bottom:6px;">Search by Name or Keyword</label>
+        <input type="text" class="form-control" placeholder="e.g. Dr. Chen, Cardiology..." id="docSearch" oninput="filterDoctors()" />
+      </div>
+      <div style="min-width:180px;">
+        <label style="font-size:0.85rem;font-weight:600;color:var(--text-dark);display:block;margin-bottom:6px;">Specialty</label>
+        <select class="form-control" id="specFilter" onchange="filterDoctors()">
+          <option value="">All Specialties</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Oncology</option>
+          <option>Orthopedics</option>
+          <option>Pediatrics</option>
+          <option>Pulmonology</option>
+          <option>OB/GYN</option>
+          <option>Dermatology</option>
+          <option>Gastroenterology</option>
+          <option>Primary Care</option>
+        </select>
+      </div>
+      <div style="min-width:160px;">
+        <label style="font-size:0.85rem;font-weight:600;color:var(--text-dark);display:block;margin-bottom:6px;">Availability</label>
+        <select class="form-control" id="availFilter">
+          <option value="">Any Time</option>
+          <option>Available Today</option>
+          <option>This Week</option>
+          <option>Next Week</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="filterDoctors()" style="padding:11px 24px;margin-bottom:0;">🔍 Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS LIST -->
+<section>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 class="section-title" style="font-size:1.6rem;margin-bottom:4px;">Our <span>Physicians</span></h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="docCount">Showing 12 specialists</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <select class="form-control" style="width:160px;font-size:0.85rem;">
+          <option>Sort by: Relevance</option>
+          <option>Sort by: Rating</option>
+          <option>Sort by: Experience</option>
+          <option>Sort by: Name A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="doctors-grid" id="doctorsGrid">
+      <!-- Doctor cards - repeated with all 12 -->
+
+      <div class="doctor-card" data-name="James Sullivan" data-spec="Cardiology">
+        <div class="doctor-photo"><div class="doctor-avatar">JS</div><span class="doctor-badge-img">Cardiology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. James Sullivan</h3>
+          <p class="doctor-specialty">Chief of Cardiology</p>
+          <div class="doctor-meta"><span>🎓 MD, Harvard</span><span>⏱ 22 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">5.0 (342)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Maria Chen" data-spec="Neurology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">MC</div><span class="doctor-badge-img">Neurology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Maria Chen</h3>
+          <p class="doctor-specialty">Head of Neurology</p>
+          <div class="doctor-meta"><span>🎓 MD, Johns Hopkins</span><span>⏱ 18 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (289)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Robert Kim" data-spec="Oncology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#b45309,#f59e0b);">RK</div><span class="doctor-badge-img">Oncology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Robert Kim</h3>
+          <p class="doctor-specialty">Oncology Specialist</p>
+          <div class="doctor-meta"><span>🎓 MD, Stanford</span><span>⏱ 26 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (418)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Anita Patel" data-spec="Orthopedics">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#047857,#34d399);">AP</div><span class="doctor-badge-img">Orthopedics</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Anita Patel</h3>
+          <p class="doctor-specialty">Orthopedic Surgeon</p>
+          <div class="doctor-meta"><span>🎓 MD, Mayo School</span><span>⏱ 14 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.8 (215)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="David Nwosu" data-spec="Pediatrics">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#0369a1,#38bdf8);">DN</div><span class="doctor-badge-img">Pediatrics</span></div>
+        <div class="doctor-info">
+          <h3>Dr. David Nwosu</h3>
+          <p class="doctor-specialty">Pediatric Specialist</p>
+          <div class="doctor-meta"><span>🎓 MD, Yale</span><span>⏱ 16 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">5.0 (302)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Elena Vasquez" data-spec="Pulmonology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#0f766e,#2dd4bf);">EV</div><span class="doctor-badge-img">Pulmonology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Elena Vasquez</h3>
+          <p class="doctor-specialty">Pulmonology Director</p>
+          <div class="doctor-meta"><span>🎓 MD, Columbia</span><span>⏱ 19 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.8 (197)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Priya Sharma" data-spec="OB/GYN">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#be185d,#f472b6);">PS</div><span class="doctor-badge-img">OB/GYN</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Priya Sharma</h3>
+          <p class="doctor-specialty">OB/GYN Specialist</p>
+          <div class="doctor-meta"><span>🎓 MD, Michigan</span><span>⏱ 12 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (276)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Thomas Reed" data-spec="Dermatology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#92400e,#fbbf24);">TR</div><span class="doctor-badge-img">Dermatology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Thomas Reed</h3>
+          <p class="doctor-specialty">Dermatology Lead</p>
+          <div class="doctor-meta"><span>🎓 MD, Penn</span><span>⏱ 20 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.7 (183)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Fatima Al-Hassan" data-spec="Gastroenterology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#4338ca,#818cf8);">FA</div><span class="doctor-badge-img">GI</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Fatima Al-Hassan</h3>
+          <p class="doctor-specialty">Gastroenterologist</p>
+          <div class="doctor-meta"><span>🎓 MD, Duke</span><span>⏱ 15 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (241)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Carlos Mendez" data-spec="Primary Care">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#065f46,#6ee7b7);">CM</div><span class="doctor-badge-img">Primary Care</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Carlos Mendez</h3>
+          <p class="doctor-specialty">Family Medicine</p>
+          <div class="doctor-meta"><span>🎓 MD, UCLA</span><span>⏱ 10 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.8 (164)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Linda Park" data-spec="Cardiology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#1d4ed8,#93c5fd);">LP</div><span class="doctor-badge-img">Cardiology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Linda Park</h3>
+          <p class="doctor-specialty">Interventional Cardiology</p>
+          <div class="doctor-meta"><span>🎓 MD, NYU</span><span>⏱ 17 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">4.9 (308)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <div class="doctor-card" data-name="Omar Farouq" data-spec="Neurology">
+        <div class="doctor-photo"><div class="doctor-avatar" style="background:linear-gradient(135deg,#6d28d9,#c4b5fd);">OF</div><span class="doctor-badge-img">Neurology</span></div>
+        <div class="doctor-info">
+          <h3>Dr. Omar Farouq</h3>
+          <p class="doctor-specialty">Neurologist & Researcher</p>
+          <div class="doctor-meta"><span>🎓 MD, Oxford</span><span>⏱ 24 yrs</span></div>
+          <div class="doctor-rating"><span class="stars">★★★★★</span><span class="rating-text">5.0 (391)</span></div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Load more -->
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn-primary" style="padding:12px 32px;">Load More Doctors</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Ready to Meet Your Doctor?</h2>
+    <p>Book an appointment with any of our specialists and start your journey to better health.</p>
+    <a href="appointment.html" class="btn-white">📅 Book an Appointment →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;"><div class="logo-shield"></div><div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div></div>
+        <p>Committed to clinical practice, education, and research since 1889.</p>
+        <div class="social-links"><a class="social-btn" href="#">🐦</a><a class="social-btn" href="#">📘</a><a class="social-btn" href="#">📸</a></div>
+      </div>
+      <div class="footer-col"><h4>Patients & Visitors</h4><ul><li><a href="appointment.html">Book Appointment</a></li><li><a href="reception.html">Reception Corner</a></li><li><a href="#">Billing</a></li></ul></div>
+      <div class="footer-col"><h4>Medical Care</h4><ul><li><a href="doctors.html">Find a Doctor</a></li><li><a href="departments.html">Departments</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mayo Foundation for Medical Education and Research. All rights reserved.</span>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function filterDoctors() {
+  const q = document.getElementById('docSearch').value.toLowerCase();
+  const spec = document.getElementById('specFilter').value;
+  let count = 0;
+  document.querySelectorAll('#doctorsGrid .doctor-card').forEach(card => {
+    const name = card.getAttribute('data-name').toLowerCase();
+    const cardSpec = card.getAttribute('data-spec');
+    const nameMatch = name.includes(q);
+    const specMatch = spec === '' || cardSpec === spec;
+    if (nameMatch && specMatch) { card.style.display = ''; count++; }
+    else { card.style.display = 'none'; }
+  });
+  document.getElementById('docCount').textContent = `Showing ${count} specialist${count !== 1 ? 's' : ''}`;
+}
+</script>
+</body>
+</html>

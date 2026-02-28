@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Mayo Clinic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="top-bar"><div class="container"><div class="top-bar-left"><a href="#">Patient Portal</a><a href="#">Give to Mayo Clinic</a><a href="#">Medical Professionals</a></div><div class="top-bar-right"><span><span class="live-dot"></span>&nbsp;Open Now</span><a href="tel:+15072842511">📞 +923337975003</a><a href="appointment.html" class="emergency-btn">📅 Book Appointment</a></div></div></div>
+
+<header class="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo"><div class="logo-shield"></div><div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div></a>
+      <div class="nav-links"><a href="index.html">Home</a><a href="departments.html">Departments</a><a href="doctors.html">Find a Doctor</a><a href="appointment.html">Appointments</a><a href="reception.html">Reception</a><a href="about.html">About Us</a><a href="contact.html" class="active">Contact</a></div>
+      <div class="nav-actions"><button class="btn-search">🔍</button><a href="appointment.html" class="btn-appt">📅 Book Now</a></div>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu"><a href="index.html">🏠 Home</a><a href="departments.html">🏥 Departments</a><a href="doctors.html">👨‍⚕️ Find a Doctor</a><a href="appointment.html">📅 Appointments</a><a href="reception.html">🛎 Reception</a><a href="about.html">ℹ️ About Us</a><a href="contact.html">✉️ Contact</a></div>
+</header>
+
+<div class="page-hero"><div class="container"><h1>✉️ Contact Us</h1><p>Have a question or need assistance? Our team is ready to help. Reach out through any of the channels below.</p></div></div>
+<div class="breadcrumb"><div class="container"><nav><a href="index.html">Home</a><span>›</span><span class="current">Contact Us</span></nav></div></div>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <div class="contact-form-wrap">
+        <span class="section-label">Send a Message</span>
+        <h2 class="section-title" style="font-size:1.6rem;margin-bottom:6px;">Get in <span>Touch</span></h2>
+        <p style="color:var(--text-muted);margin-bottom:28px;font-size:0.95rem;">Our team will respond to your inquiry within 1 business day.</p>
+
+        <div id="contactSuccess" class="alert alert-success hidden">✅ Your message has been sent! We'll respond within 1 business day.</div>
+
+        <form onsubmit="sendMessage(event)">
+          <div class="form-row">
+            <div class="form-group"><label>First Name <span class="req">*</span></label><input type="text" class="form-control" placeholder="First name" required /></div>
+            <div class="form-group"><label>Last Name <span class="req">*</span></label><input type="text" class="form-control" placeholder="Last name" required /></div>
+          </div>
+          <div class="form-group"><label>Email Address <span class="req">*</span></label><input type="email" class="form-control" placeholder="your@email.com" required /></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" class="form-control" placeholder="+1 (555) 000-0000" /></div>
+          <div class="form-group">
+            <label>Subject <span class="req">*</span></label>
+            <select class="form-control" required>
+              <option value="">Select a topic</option>
+              <option>Appointment Inquiry</option>
+              <option>Billing & Insurance</option>
+              <option>Medical Records</option>
+              <option>Second Opinion Request</option>
+              <option>International Patient Services</option>
+              <option>Research & Clinical Trials</option>
+              <option>Media & Press Inquiry</option>
+              <option>General Information</option>
+              <option>Feedback & Complaints</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message <span class="req">*</span></label><textarea class="form-control" rows="5" placeholder="Please describe your inquiry in as much detail as possible..." required></textarea></div>
+          <div class="form-group" style="display:flex;gap:10px;align-items:flex-start;">
+            <input type="checkbox" id="consent" style="margin-top:4px;accent-color:var(--primary);width:16px;height:16px;" required />
+            <label for="consent" style="font-size:0.85rem;color:var(--text-muted);font-weight:400;">I consent to Mayo Clinic collecting and processing my data as described in the <a href="#">Privacy Policy</a>.</label>
+          </div>
+          <button type="submit" class="btn-submit">✉️ Send Message</button>
+        </form>
+      </div>
+
+      <!-- INFO -->
+      <div class="contact-info-section">
+        <div class="contact-info-card">
+          <div class="ck-icon">📞</div>
+          <div class="ck-content">
+            <h4>Main Phone</h4>
+            <p><a href="tel:+923337975003">507-284-2511</a></p>
+            <p>Mon–Fri: 7 AM – 6 PM CT</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ck-icon">📅</div>
+          <div class="ck-content">
+            <h4>Appointment Scheduling</h4>
+            <p><a href="tel:+923337975003">+923337975003</a></p>
+            <p>Available Mon–Fri, 8 AM – 5 PM CT</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ck-icon">🌍</div>
+          <div class="ck-content">
+            <h4>International Patients</h4>
+            <p><a href="tel:+923337975003">+1+923337975003</a></p>
+            <p>From anywhere in the world</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ck-icon">📍</div>
+          <div class="ck-content">
+            <h4>Main Campus Address</h4>
+            <p>200 First Street SW<br />Rochester, MN 55905<br />United States</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ck-icon">✉️</div>
+          <div class="ck-content">
+            <h4>Email</h4>
+            <p><a href="mailto:info@mayoclinic.org">info@mayoclinic.org</a></p>
+            <p>Response within 1 business day</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="ck-icon">🚨</div>
+          <div class="ck-content">
+            <h4>Emergency Services</h4>
+            <p>Call <strong>911</strong> for life-threatening emergencies</p>
+            <p>ER open 24/7 at all campuses</p>
+          </div>
+        </div>
+
+        <div class="map-placeholder">🗺️</div>
+
+        <div style="background:var(--bg-light);border-radius:var(--radius-lg);padding:24px;border:1px solid var(--border);">
+          <h4 style="font-family:var(--font-display);color:var(--text-dark);margin-bottom:14px;">🏥 Other Campus Contacts</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:0.88rem;"><strong style="color:var(--primary);">Arizona (Phoenix/Scottsdale):</strong><br /><span style="color:var(--text-muted);">+92333-7975003</span></div>
+            <div class="divider" style="margin:4px 0;"></div>
+            <div style="font-size:0.88rem;"><strong style="color:var(--primary);">Florida (Jacksonville):</strong><br /><span style="color:var(--text-muted);">+92333-7975003</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--bg-light);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:40px;">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+    </div>
+    <div style="max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px;" id="faqList">
+      <div class="faq-item" style="background:var(--bg-white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;">
+        <button onclick="toggleFaq(this)" style="width:100%;text-align:left;padding:18px 20px;background:none;border:none;font-family:var(--font-body);font-size:0.95rem;font-weight:600;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;cursor:pointer;">How do I request an appointment? <span class="faq-icon">▼</span></button>
+        <div class="faq-body" style="padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s ease;"><p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;padding-bottom:16px;">You can request an appointment online through our <a href="appointment.html">Appointment page</a>, by calling 800-446-2279, or by contacting reception directly. We'll confirm your appointment within one business day.</p></div>
+      </div>
+      <div class="faq-item" style="background:var(--bg-white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;">
+        <button onclick="toggleFaq(this)" style="width:100%;text-align:left;padding:18px 20px;background:none;border:none;font-family:var(--font-body);font-size:0.95rem;font-weight:600;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;cursor:pointer;">Does Mayo Clinic accept my insurance? <span class="faq-icon">▼</span></button>
+        <div class="faq-body" style="padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s ease;"><p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;padding-bottom:16px;">Mayo Clinic accepts most major insurance plans including Medicare, Medicaid, Blue Cross Blue Shield, Aetna, United Health, Cigna, and more. Contact billing at 507-284-0670 to verify your specific plan coverage before your visit.</p></div>
+      </div>
+      <div class="faq-item" style="background:var(--bg-white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;">
+        <button onclick="toggleFaq(this)" style="width:100%;text-align:left;padding:18px 20px;background:none;border:none;font-family:var(--font-body);font-size:0.95rem;font-weight:600;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;cursor:pointer;">Can I request a second opinion at Mayo Clinic? <span class="faq-icon">▼</span></button>
+        <div class="faq-body" style="padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s ease;"><p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;padding-bottom:16px;">Yes. Mayo Clinic offers second opinion services both in-person and remotely via our eConsult program. Our specialists review your case, medical records, and imaging to provide an expert second opinion. Select "Second Opinion" when booking your appointment.</p></div>
+      </div>
+      <div class="faq-item" style="background:var(--bg-white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;">
+        <button onclick="toggleFaq(this)" style="width:100%;text-align:left;padding:18px 20px;background:none;border:none;font-family:var(--font-body);font-size:0.95rem;font-weight:600;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;cursor:pointer;">How can international patients access care? <span class="faq-icon">▼</span></button>
+        <div class="faq-body" style="padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s ease;"><p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;padding-bottom:16px;">Mayo Clinic's Office of International Patient Services assists patients from outside the US with appointments, travel, lodging, translation services, and visa letters. Call +1-507-266-8200 or visit the International Patients page for details.</p></div>
+      </div>
+      <div class="faq-item" style="background:var(--bg-white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;">
+        <button onclick="toggleFaq(this)" style="width:100%;text-align:left;padding:18px 20px;background:none;border:none;font-family:var(--font-body);font-size:0.95rem;font-weight:600;color:var(--text-dark);display:flex;justify-content:space-between;align-items:center;cursor:pointer;">Are telehealth or virtual appointments available? <span class="faq-icon">▼</span></button>
+        <div class="faq-body" style="padding:0 20px;max-height:0;overflow:hidden;transition:all 0.3s ease;"><p style="color:var(--text-muted);font-size:0.9rem;line-height:1.7;padding-bottom:16px;">Yes, Mayo Clinic offers video visits, phone consultations, and remote monitoring through Mayo Clinic Patient Online Services. Select "Video / Telehealth" as the appointment type when scheduling. Many follow-up visits and consultations can be completed virtually.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="container">
+    <h2>Still Have Questions?</h2>
+    <p>Our team is happy to answer any additional questions you may have about our services.</p>
+    <a href="tel:+15072842511" class="btn-white">📞 Call +923337975003</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo" style="margin-bottom:12px;"><div class="logo-shield"></div><div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div></div><p>Mayo Clinic is a nonprofit committed to exceptional care, research and education.</p><div class="social-links"><a class="social-btn" href="#">🐦</a><a class="social-btn" href="#">📘</a><a class="social-btn" href="#">📸</a></div></div>
+      <div class="footer-col"><h4>Patients & Visitors</h4><ul><li><a href="appointment.html">Book Appointment</a></li><li><a href="reception.html">Reception Corner</a></li></ul></div>
+      <div class="footer-col"><h4>Medical Care</h4><ul><li><a href="doctors.html">Find a Doctor</a></li><li><a href="departments.html">Departments</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Mayo Foundation for Medical Education and Research. All rights reserved.</span><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div>
+  </div>
+</footer>
+<!-- 
+<script>
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function sendMessage(e) {
+  e.preventDefault();
+  const el = document.getElementById('contactSuccess');
+  el.classList.remove('hidden');
+  e.target.reset();
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>el.classList.add('hidden'),6000);
+}
+function toggleFaq(btn) {
+  const body = btn.nextElementSibling;
+  const icon = btn.querySelector('.faq-icon');
+  const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+  document.querySelectorAll('.faq-body').forEach(b => { b.style.maxHeight='0'; b.style.padding='0 20px'; });
+  document.querySelectorAll('.faq-icon').forEach(i => i.textContent='▼');
+  if (!isOpen) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    body.style.paddingBottom = '16px';
+    icon.textContent = '▲';
+  }
+}
+</script> -->
+</body>
+</html>

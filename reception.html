@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reception Corner — Mayo Clinic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- TOP BAR
+<div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="#">Patient Portal</a>
+      <a href="#">Give to Mayo Clinic</a>
+      <a href="#">Medical Professionals</a>
+    </div>
+    <div class="top-bar-right">
+      <span><span class="live-dot"></span> &nbsp;Open Now</span>
+      <a href="tel:+15072842511">📞 507-284-2511</a>
+      <a href="appointment.html" class="emergency-btn">📅 Book Appointment</a>
+    </div>
+  </div>
+</div> -->
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-shield"></div>
+        <div class="logo-text">
+          <span>Mayo Clinic</span>
+          <span>Exceptional Care · Worldwide</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="departments.html">Departments</a>
+        <a href="doctors.html">Find a Doctor</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="reception.html" class="active">Reception</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-search">🔍</button>
+        <a href="appointment.html" class="btn-appt">📅 Book Now</a>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="departments.html">🏥 Departments</a>
+    <a href="doctors.html">👨‍⚕️ Find a Doctor</a>
+    <a href="appointment.html">📅 Appointments</a>
+    <a href="reception.html">🛎 Reception</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">✉️ Contact</a>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <h1>🛎️ Reception Corner</h1>
+    <p>Your one-stop hub for patient check-in, visitor information, queue status, and front desk services.</p>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <nav>
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span class="current">Reception Corner</span>
+    </nav>
+  </div>
+</div>
+
+<!-- RECEPTION SECTION -->
+<section class="reception-section">
+  <div class="container">
+    <div class="reception-grid">
+
+      <!-- LEFT PANEL -->
+      <div class="reception-panel">
+        <div>
+          <div style="font-size:3rem;margin-bottom:16px;">🛎️</div>
+          <h2>Welcome to Mayo Clinic Reception</h2>
+          <p>Our reception team is here to assist you every step of your visit — from check-in to checkout.</p>
+        </div>
+        <div class="reception-features">
+          <div class="rec-feature"><span class="icon">✅</span> Patient Check-In & Check-Out</div>
+          <div class="rec-feature"><span class="icon">🗂</span> Medical Records Request</div>
+          <div class="rec-feature"><span class="icon">💳</span> Billing & Payment Support</div>
+          <div class="rec-feature"><span class="icon">🗺</span> Wayfinding & Directions</div>
+          <div class="rec-feature"><span class="icon">🌍</span> Translation Services</div>
+          <div class="rec-feature"><span class="icon">♿</span> Accessibility Assistance</div>
+          <div class="rec-feature"><span class="icon">💐</span> Visitor Registration</div>
+        </div>
+        <div>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.6);margin-bottom:12px;">📞 Reception Desk: 507-284-2511</p>
+          <a href="#" class="rec-chat-btn">💬 Chat with Reception</a>
+          <a href="appointment.html" class="rec-chat-btn" style="margin-top:10px;background:rgba(255,255,255,0.15);color:#fff;">📅 Book Appointment</a>
+        </div>
+      </div>
+
+      <!-- RIGHT MAIN -->
+      <div class="reception-main">
+        <!-- TABS -->
+        <div class="rec-tabs">
+          <button class="rec-tab active" onclick="switchTab('checkin', this)">🔑 Check-In</button>
+          <button class="rec-tab" onclick="switchTab('queue', this)">📋 Queue Status</button>
+          <button class="rec-tab" onclick="switchTab('visitor', this)">💐 Visitor Info</button>
+          <button class="rec-tab" onclick="switchTab('services', this)">🛠 Services</button>
+        </div>
+
+        <!-- CHECK-IN TAB -->
+        <div class="rec-content" id="tab-checkin">
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-dark);margin-bottom:20px;">Online Check-In</h3>
+          <div id="checkinSuccess" class="alert alert-success hidden">✅ Check-in successful! Please proceed to the waiting area. Your token number is <strong>#A-042</strong>.</div>
+          <form onsubmit="doCheckin(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="Your first name" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="Your last name" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Appointment ID / MRN <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="e.g. MC-20260301-4521" required />
+              </div>
+              <div class="form-group">
+                <label>Date of Birth <span class="req">*</span></label>
+                <input type="date" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Department / Doctor</label>
+              <select class="form-control">
+                <option>Select your appointment department</option>
+                <option>Cardiology — Dr. James Sullivan</option>
+                <option>Neurology — Dr. Maria Chen</option>
+                <option>Oncology — Dr. Robert Kim</option>
+                <option>Orthopedics — Dr. Anita Patel</option>
+                <option>Pediatrics — Dr. David Nwosu</option>
+                <option>Pulmonology — Dr. Elena Vasquez</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Special Requirements</label>
+              <textarea class="form-control" rows="2" placeholder="e.g. wheelchair access, interpreter needed, etc."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">✅ Complete Check-In</button>
+          </form>
+        </div>
+
+        <!-- QUEUE STATUS TAB -->
+        <div class="rec-content hidden" id="tab-queue">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+            <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-dark);">Live Queue Status</h3>
+            <span style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;"><span class="live-dot"></span> Updated live</span>
+          </div>
+          <div class="rec-search">
+            <input type="text" placeholder="Search by name or token number..." id="queueSearch" oninput="filterQueue()" />
+            <button onclick="filterQueue()">🔍 Search</button>
+          </div>
+
+          <!-- Department filter -->
+          <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+            <button onclick="filterDept('all', this)" style="padding:6px 14px;border-radius:50px;font-size:0.8rem;font-weight:600;background:var(--primary);color:#fff;border:none;cursor:pointer;" class="dept-filter-btn">All</button>
+            <button onclick="filterDept('Cardiology', this)" style="padding:6px 14px;border-radius:50px;font-size:0.8rem;font-weight:600;background:var(--bg-light);color:var(--text-dark);border:1px solid var(--border);cursor:pointer;" class="dept-filter-btn">Cardiology</button>
+            <button onclick="filterDept('Neurology', this)" style="padding:6px 14px;border-radius:50px;font-size:0.8rem;font-weight:600;background:var(--bg-light);color:var(--text-dark);border:1px solid var(--border);cursor:pointer;" class="dept-filter-btn">Neurology</button>
+            <button onclick="filterDept('Oncology', this)" style="padding:6px 14px;border-radius:50px;font-size:0.8rem;font-weight:600;background:var(--bg-light);color:var(--text-dark);border:1px solid var(--border);cursor:pointer;" class="dept-filter-btn">Oncology</button>
+            <button onclick="filterDept('Orthopedics', this)" style="padding:6px 14px;border-radius:50px;font-size:0.8rem;font-weight:600;background:var(--bg-light);color:var(--text-dark);border:1px solid var(--border);cursor:pointer;" class="dept-filter-btn">Orthopedics</button>
+          </div>
+
+          <div class="rec-queue-list" id="queueList">
+            <div class="queue-item" data-dept="Cardiology" data-name="Alice Johnson">
+              <div class="queue-info">
+                <div class="queue-num">A-038</div>
+                <div class="queue-details"><div class="name">Alice Johnson</div><div class="dept">Cardiology — Dr. Sullivan</div></div>
+              </div>
+              <span class="queue-status status-inprogress">✅ In Progress</span>
+            </div>
+            <div class="queue-item" data-dept="Neurology" data-name="Mark Williams">
+              <div class="queue-info">
+                <div class="queue-num">N-012</div>
+                <div class="queue-details"><div class="name">Mark Williams</div><div class="dept">Neurology — Dr. Chen</div></div>
+              </div>
+              <span class="queue-status status-called">📢 Called</span>
+            </div>
+            <div class="queue-item" data-dept="Cardiology" data-name="Sarah Thompson">
+              <div class="queue-info">
+                <div class="queue-num">A-039</div>
+                <div class="queue-details"><div class="name">Sarah Thompson</div><div class="dept">Cardiology — Dr. Sullivan</div></div>
+              </div>
+              <span class="queue-status status-waiting">⏳ Waiting</span>
+            </div>
+            <div class="queue-item" data-dept="Oncology" data-name="James Rivera">
+              <div class="queue-info">
+                <div class="queue-num">O-007</div>
+                <div class="queue-details"><div class="name">James Rivera</div><div class="dept">Oncology — Dr. Kim</div></div>
+              </div>
+              <span class="queue-status status-waiting">⏳ Waiting</span>
+            </div>
+            <div class="queue-item" data-dept="Orthopedics" data-name="Emily Davis">
+              <div class="queue-info">
+                <div class="queue-num">P-022</div>
+                <div class="queue-details"><div class="name">Emily Davis</div><div class="dept">Orthopedics — Dr. Patel</div></div>
+              </div>
+              <span class="queue-status status-waiting">⏳ Waiting</span>
+            </div>
+            <div class="queue-item" data-dept="Neurology" data-name="Robert Hassan">
+              <div class="queue-info">
+                <div class="queue-num">N-013</div>
+                <div class="queue-details"><div class="name">Robert Hassan</div><div class="dept">Neurology — Dr. Chen</div></div>
+              </div>
+              <span class="queue-status status-waiting">⏳ Waiting</span>
+            </div>
+            <div class="queue-item" data-dept="Cardiology" data-name="Priya Nair">
+              <div class="queue-info">
+                <div class="queue-num">A-040</div>
+                <div class="queue-details"><div class="name">Priya Nair</div><div class="dept">Cardiology — Dr. Sullivan</div></div>
+              </div>
+              <span class="queue-status status-waiting">⏳ Waiting</span>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-top:20px;">
+            ℹ️ <strong>Average Wait Times:</strong> Cardiology ~20 min · Neurology ~15 min · Oncology ~35 min · Orthopedics ~25 min
+          </div>
+        </div>
+
+        <!-- VISITOR INFO TAB -->
+        <div class="rec-content hidden" id="tab-visitor">
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-dark);margin-bottom:20px;">Visitor Information</h3>
+          <div class="rec-info-grid">
+            <div class="rec-info-card">
+              <h4>🕐 Visiting Hours</h4>
+              <p>General wards: 8 AM – 8 PM daily. ICU: 10 AM – 12 PM & 5 PM – 7 PM. Pediatric unit: Parents welcome 24/7. Please check with the nurse's station for your specific ward.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🅿️ Parking</h4>
+              <p>Free 2-hour parking in Lot A (visitor). Extended parking available in Ramp 3 — $5/day with patient validation. Valet service available Mon–Fri at Main Entrance.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🍽️ Dining</h4>
+              <p>Subway Café (Gonda Building 1st floor): 6 AM – 8 PM. Saint Mary's Café: 7 AM – 6 PM. Deli & Coffee (Mayo Building): 7 AM – 3 PM weekdays.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🛏 Lodging for Visitors</h4>
+              <p>Gift of Life Transplant House and Gift of Life Family Hospitality Center offer affordable lodging for patient families. Call 507-284-5513 to inquire.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>📶 Wi-Fi</h4>
+              <p>Free Wi-Fi is available throughout all Mayo Clinic buildings. Connect to "MayoClinic_Guest" and accept the terms. No password required.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🌍 Translation Services</h4>
+              <p>Interpreter services are available in 200+ languages at no cost to patients. Request at reception or call 507-284-0396 in advance for scheduled appointments.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>♿ Accessibility</h4>
+              <p>Wheelchair assistance, accessible parking, large-print materials, TTY phones, and elevators in all buildings. Contact reception for specialized assistance.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>💐 Gifts & Flowers</h4>
+              <p>Mayo Clinic Gift Shop is located in the Gonda Building lobby. Flower deliveries accepted Mon–Fri 8 AM – 5 PM. No live plants allowed in ICU or transplant units.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICES TAB -->
+        <div class="rec-content hidden" id="tab-services">
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--text-dark);margin-bottom:20px;">Front Desk Services</h3>
+          <div class="rec-info-grid">
+            <div class="rec-info-card">
+              <h4>📁 Medical Records</h4>
+              <p>Request copies of your medical records at the health information management desk or online via the Patient Portal. Processing takes 3–5 business days.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>💳 Billing & Finance</h4>
+              <p>Financial counselors are available to discuss payment plans, charity care, and insurance questions. Visit billing services on floor 2 or call 507-284-0670.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>💊 Pharmacy</h4>
+              <p>Mayo Clinic Pharmacy is located on the ground floor of Gonda Building. Open Mon–Fri 7 AM – 6 PM, Sat 9 AM – 1 PM. Drive-through available on weekdays.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🔬 Lab Services</h4>
+              <p>Walk-in laboratory services available daily. Results are typically available in Patient Portal within 1–2 business days. No appointment needed for most tests.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🧳 Patient Transport</h4>
+              <p>Internal transport available via cart between buildings. External non-emergency medical transport can be arranged through reception. Call 24 hours in advance.</p>
+            </div>
+            <div class="rec-info-card">
+              <h4>🏧 ATM & Banking</h4>
+              <p>ATM machines are available in the Gonda lobby, Mayo Building, and Saint Mary's Hospital main entrance. Currency exchange available at International Patient Services.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:20px;background:rgba(0,48,135,0.05);border-radius:var(--radius-lg);border:1px solid rgba(0,48,135,0.12);">
+            <h4 style="font-family:var(--font-display);color:var(--primary);margin-bottom:8px;">🏥 Campus Map</h4>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">Mayo Clinic's Rochester campus spans multiple interconnected buildings. Pickup a printed map at reception or use our digital wayfinding kiosks throughout the buildings.</p>
+            <div style="background:linear-gradient(135deg,#dbeafe,#e0e7ff);border-radius:8px;height:180px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🗺️ <span style="font-size:0.9rem;color:var(--primary);font-family:var(--font-body);font-weight:600;margin-left:10px;">Campus Map — Rochester, MN</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Need to Speak with Reception?</h2>
+    <p>Our front desk team is available to assist you from 7 AM to 6 PM, Monday through Friday.</p>
+    <a href="tel:+15072842511" class="btn-white">📞 Call 507-284-2511</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;"><div class="logo-shield"></div><div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div></div>
+        <p>Mayo Clinic is a nonprofit committed to exceptional care, research and education.</p>
+        <div class="social-links"><a class="social-btn" href="#">🐦</a><a class="social-btn" href="#">📘</a><a class="social-btn" href="#">📸</a></div>
+      </div>
+      <div class="footer-col"><h4>Patients & Visitors</h4><ul><li><a href="appointment.html">Book Appointment</a></li><li><a href="reception.html">Reception Corner</a></li><li><a href="#">Billing</a></li></ul></div>
+      <div class="footer-col"><h4>Medical Care</h4><ul><li><a href="doctors.html">Find a Doctor</a></li><li><a href="departments.html">Departments</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mayo Foundation for Medical Education and Research. All rights reserved.</span>
+      <div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.rec-content').forEach(t => t.classList.add('hidden'));
+  document.querySelectorAll('.rec-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.remove('hidden');
+  btn.classList.add('active');
+}
+
+function doCheckin(e) {
+  e.preventDefault();
+  const el = document.getElementById('checkinSuccess');
+  el.classList.remove('hidden');
+  e.target.reset();
+  setTimeout(() => el.classList.add('hidden'), 8000);
+}
+
+function filterQueue() {
+  const q = document.getElementById('queueSearch').value.toLowerCase();
+  document.querySelectorAll('#queueList .queue-item').forEach(item => {
+    const name = item.getAttribute('data-name').toLowerCase();
+    item.style.display = name.includes(q) ? '' : 'none';
+  });
+}
+
+let currentDept = 'all';
+function filterDept(dept, btn) {
+  currentDept = dept;
+  document.querySelectorAll('.dept-filter-btn').forEach(b => {
+    b.style.background = 'var(--bg-light)';
+    b.style.color = 'var(--text-dark)';
+    b.style.border = '1px solid var(--border)';
+  });
+  btn.style.background = 'var(--primary)';
+  btn.style.color = '#fff';
+  btn.style.border = 'none';
+  document.querySelectorAll('#queueList .queue-item').forEach(item => {
+    if (dept === 'all' || item.getAttribute('data-dept') === dept) {
+      item.style.display = '';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

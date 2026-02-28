@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Departments & Services — Mayo Clinic</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- <div class="top-bar"><div class="container"><div class="top-bar-left"><a href="#">Patient Portal</a><a href="#">Give to Mayo Clinic</a><a href="#">Medical Professionals</a></div><div class="top-bar-right"><span><span class="live-dot"></span>&nbsp;Open Now</span><a href="tel:+15072842511">📞 507-284-2511</a><a href="appointment.html" class="emergency-btn">📅 Book Appointment</a></div></div></div> -->
+
+<header class="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo"><div class="logo-shield"></div><div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="departments.html" class="active">Departments</a>
+        <a href="doctors.html">Find a Doctor</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="reception.html">Reception</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions"><button class="btn-search">🔍</button><a href="appointment.html" class="btn-appt">📅 Book Now</a></div>
+      <button class="hamburger" onclick="toggleMenu()">☰</button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a><a href="departments.html">🏥 Departments</a><a href="doctors.html">👨‍⚕️ Find a Doctor</a><a href="appointment.html">📅 Appointments</a><a href="reception.html">🛎 Reception</a><a href="about.html">ℹ️ About Us</a><a href="contact.html">✉️ Contact</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>🏥 Departments & Services</h1>
+    <p>Explore Mayo Clinic's comprehensive range of medical specialties and support services — all under one world-class institution.</p>
+  </div>
+</div>
+
+<div class="breadcrumb"><div class="container"><nav><a href="index.html">Home</a><span>›</span><span class="current">Departments</span></nav></div></div>
+
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Our Departments</span>
+        <h2 class="section-title">Comprehensive <span>Medical</span> Specialties</h2>
+        <p class="section-sub">From common conditions to the most complex diagnoses, our departments offer specialized care across every area of medicine.</p>
+      </div>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card"><div class="dept-icon">❤️</div><h3>Cardiology & Cardiac Surgery</h3><p>Comprehensive care for heart disease, arrhythmias, heart failure, coronary artery disease, and complex cardiac procedures including valve repair and transplant.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🧠</div><h3>Neurology & Neurosurgery</h3><p>Diagnosis and treatment of epilepsy, stroke, Parkinson's disease, multiple sclerosis, brain tumors, and other neurological disorders with advanced imaging and surgery.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🎗️</div><h3>Oncology & Cancer Center</h3><p>Multidisciplinary cancer care including medical oncology, radiation therapy, surgical oncology, immunotherapy, CAR-T cell therapy, and clinical trials for all cancer types.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🦴</div><h3>Orthopedics & Sports Medicine</h3><p>Joint replacement, spine surgery, sports injury care, fracture management, physical therapy, and minimally invasive procedures for bone and musculoskeletal conditions.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">👶</div><h3>Pediatrics & Children's Health</h3><p>Specialized care for infants, children, and adolescents including neonatal care, pediatric surgery, developmental medicine, and childhood chronic diseases.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🫁</div><h3>Pulmonology & Critical Care</h3><p>Treatment of asthma, COPD, pulmonary fibrosis, lung cancer, sleep disorders, and critical illness requiring intensive care management and respiratory support.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🤰</div><h3>Obstetrics & Gynecology</h3><p>Comprehensive women's health services including high-risk pregnancy management, minimally invasive gynecologic surgery, fertility treatments, and menopause care.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">👁️</div><h3>Ophthalmology & Eye Care</h3><p>LASIK surgery, cataract removal, glaucoma treatment, macular degeneration management, cornea transplants, and comprehensive vision testing for all ages.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🧬</div><h3>Genetics & Genomic Medicine</h3><p>Genetic counseling, hereditary cancer risk assessment, prenatal genetic testing, rare disease diagnosis, and personalized genomics-based treatment planning.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">💉</div><h3>Transplant Surgery</h3><p>Heart, kidney, liver, pancreas, and lung transplantation. Our transplant program is one of the highest-volume centers in the US with exceptional outcomes and aftercare.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🧪</div><h3>Endocrinology & Diabetes</h3><p>Management of diabetes, thyroid disorders, adrenal conditions, pituitary diseases, osteoporosis, and hormonal imbalances with cutting-edge therapies.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🩺</div><h3>Gastroenterology & Hepatology</h3><p>Colonoscopy, endoscopy, treatment of Crohn's disease, ulcerative colitis, liver disease, pancreatic conditions, and inflammatory bowel diseases.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🦷</div><h3>Dentistry & Oral Surgery</h3><p>Restorative dentistry, oral and maxillofacial surgery, temporomandibular joint disorders, dental implants, and treatment of complex head and neck conditions.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🧠</div><h3>Psychiatry & Mental Health</h3><p>Comprehensive mental health services including depression, anxiety, bipolar disorder, PTSD, eating disorders, and addiction treatment with evidence-based therapies.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">💧</div><h3>Nephrology & Urology</h3><p>Kidney disease management, dialysis, urological cancer treatment, minimally invasive surgery, incontinence treatment, and kidney stone removal.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🩻</div><h3>Radiology & Medical Imaging</h3><p>Advanced diagnostic imaging including MRI, CT scan, PET scan, ultrasound, mammography, and interventional radiology procedures for accurate diagnosis and minimally invasive treatment.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🏃</div><h3>Physical & Occupational Therapy</h3><p>Rehabilitation programs for post-surgery recovery, neurological conditions, sports injuries, chronic pain management, and returning patients to their daily activities and quality of life.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+      <div class="dept-card"><div class="dept-icon">🌡️</div><h3>Primary Care & Preventive Medicine</h3><p>Annual physicals, health screenings, vaccination programs, chronic disease management, and preventive care to help you stay healthy and catch conditions early.</p><a href="appointment.html" class="dept-link">Book Appointment →</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="container">
+    <h2>Need Care? We're Here for You.</h2>
+    <p>Request an appointment with any of our specialized departments and get the expert care you deserve.</p>
+    <a href="appointment.html" class="btn-white">📅 Book an Appointment →</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;"><div class="logo-shield"></div><div class="logo-text"><span>Mayo Clinic</span><span>Exceptional Care · Worldwide</span></div></div>
+        <p>Mayo Clinic is a nonprofit committed to exceptional care, research and education since 1889.</p>
+        <div class="social-links"><a class="social-btn" href="#">🐦</a><a class="social-btn" href="#">📘</a><a class="social-btn" href="#">📸</a></div>
+      </div>
+      <div class="footer-col"><h4>Patients & Visitors</h4><ul><li><a href="appointment.html">Book Appointment</a></li><li><a href="reception.html">Reception Corner</a></li></ul></div>
+      <div class="footer-col"><h4>Medical Care</h4><ul><li><a href="doctors.html">Find a Doctor</a></li><li><a href="departments.html">Departments</a></li></ul></div>
+      <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Mayo Foundation for Medical Education and Research. All rights reserved.</span><div class="footer-bottom-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div></div>
+  </div>
+</footer>
+<script>
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
+</body>
+</html>

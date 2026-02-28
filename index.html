@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayo Clinic — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- TOP BAR -->
+<!-- <div class="top-bar">
+  <div class="container">
+    <div class="top-bar-left">
+      <a href="#">Patient Portal</a>
+      <a href="#">Give to Mayo Clinic</a>
+      <a href="#">Medical Professionals</a>
+    </div>
+    <div class="top-bar-right">
+      <span><span class="live-dot"></span> &nbsp;Open Now</span>
+      <a href="tel:+15072842511">📞 507-284-2511</a>
+      <a href="appointment.html" class="emergency-btn">📅 Book Appointment</a>
+    </div>
+  </div>
+</div> -->
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-shield"></div>
+        <div class="logo-text">
+          <span>Mayo Clinic</span>
+          <span>Exceptional Care · Worldwide</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="departments.html">Departments</a>
+        <a href="doctors.html">Find a Doctor</a>
+        <a href="appointment.html">Appointments</a>
+        <a href="reception.html">Reception</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-search" title="Search">🔍</button>
+        <a href="appointment.html" class="btn-appt">📅 Book Now</a>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">🏠 Home</a>
+    <a href="departments.html">🏥 Departments</a>
+    <a href="doctors.html">👨‍⚕️ Find a Doctor</a>
+    <a href="appointment.html">📅 Appointments</a>
+    <a href="reception.html">🛎 Reception</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">✉️ Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content animate-up">
+        <div class="hero-badge">#1 Ranked Hospital in the Nation — 2025</div>
+        <h1>Where <span>Healing</span> Meets World-Class Medicine</h1>
+        <p>At Mayo Clinic, we put the needs of the patient first. Our integrated teams of specialists work together to provide unparalleled care for the most complex conditions.</p>
+        <div class="hero-actions">
+          <a href="appointment.html" class="btn-primary">📅 Request Appointment</a>
+          <a href="doctors.html" class="btn-outline-white">👨‍⚕️ Find a Doctor</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="num">1.4M</span><span class="label">Patients Annually</span></div>
+          <div class="hero-stat"><span class="num">72K</span><span class="label">Employees</span></div>
+          <div class="hero-stat"><span class="num">4,500+</span><span class="label">Physicians</span></div>
+        </div>
+      </div>
+      <div class="hero-image-area">
+        <div class="hero-card-stack">
+          <div class="hero-main-card">
+            <h3>🏥 Quick Access</h3>
+            <p style="font-size:0.85rem;color:rgba(255,255,255,0.7);margin-bottom:16px;">What do you need today?</p>
+            <div class="quick-links-grid">
+              <a href="appointment.html" class="quick-link-item" style="color:#fff;">
+                <span class="icon">📅</span>
+                <span>Book Appointment</span>
+              </a>
+              <a href="doctors.html" class="quick-link-item" style="color:#fff;">
+                <span class="icon">👨‍⚕️</span>
+                <span>Find a Doctor</span>
+              </a>
+              <a href="reception.html" class="quick-link-item" style="color:#fff;">
+                <span class="icon">🛎</span>
+                <span>Reception</span>
+              </a>
+              <a href="departments.html" class="quick-link-item" style="color:#fff;">
+                <span class="icon">🏥</span>
+                <span>Departments</span>
+              </a>
+            </div>
+            <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.2);">
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.65);">🚨 Emergency? Call 911 or go to nearest ER</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Medical Specialties</span>
+        <h2 class="section-title">World-Class <span>Care</span> for Every Condition</h2>
+        <p class="section-sub">Our specialists cover over 70 areas of medicine with cutting-edge treatments and technology.</p>
+      </div>
+      <a href="departments.html" class="btn-link">View All Departments →</a>
+    </div>
+    <div class="spec-grid">
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">❤️</div>
+        <h4>Cardiology</h4>
+        <p>Heart & Vascular</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🧠</div>
+        <h4>Neurology</h4>
+        <p>Brain & Nervous System</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🦴</div>
+        <h4>Orthopedics</h4>
+        <p>Bones & Joints</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🎗</div>
+        <h4>Oncology</h4>
+        <p>Cancer Treatment</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">👶</div>
+        <h4>Pediatrics</h4>
+        <p>Children's Health</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🫁</div>
+        <h4>Pulmonology</h4>
+        <p>Lungs & Breathing</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🧬</div>
+        <h4>Genetics</h4>
+        <p>Genomic Medicine</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">💉</div>
+        <h4>Transplant</h4>
+        <p>Organ Transplantation</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🦷</div>
+        <h4>Dentistry</h4>
+        <p>Oral Health</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">👁</div>
+        <h4>Ophthalmology</h4>
+        <p>Eye Care</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🤰</div>
+        <h4>Obstetrics</h4>
+        <p>Women's Health</p>
+      </a>
+      <a href="departments.html" class="spec-card">
+        <div class="spec-icon">🩺</div>
+        <h4>Primary Care</h4>
+        <p>General Medicine</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DOCTORS -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Our Specialists</span>
+        <h2 class="section-title">Meet Our <span>Expert</span> Physicians</h2>
+        <p class="section-sub">Board-certified specialists dedicated to your well-being with decades of combined experience.</p>
+      </div>
+      <a href="doctors.html" class="btn-link">View All Doctors →</a>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card">
+        <div class="doctor-photo">
+          <div class="doctor-avatar">JS</div>
+          <span class="doctor-badge-img">Cardiology</span>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. James Sullivan</h3>
+          <p class="doctor-specialty">Chief of Cardiology</p>
+          <div class="doctor-meta">
+            <span>🎓 MD, Harvard</span>
+            <span>⏱ 22 yrs exp.</span>
+          </div>
+          <div class="doctor-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">5.0 (342 reviews)</span>
+          </div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-photo">
+          <div class="doctor-avatar">MC</div>
+          <span class="doctor-badge-img">Neurology</span>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Maria Chen</h3>
+          <p class="doctor-specialty">Head of Neurology</p>
+          <div class="doctor-meta">
+            <span>🎓 MD, Johns Hopkins</span>
+            <span>⏱ 18 yrs exp.</span>
+          </div>
+          <div class="doctor-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">4.9 (289 reviews)</span>
+          </div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-photo">
+          <div class="doctor-avatar">RK</div>
+          <span class="doctor-badge-img">Oncology</span>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Robert Kim</h3>
+          <p class="doctor-specialty">Oncology Specialist</p>
+          <div class="doctor-meta">
+            <span>🎓 MD, Stanford</span>
+            <span>⏱ 26 yrs exp.</span>
+          </div>
+          <div class="doctor-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">4.9 (418 reviews)</span>
+          </div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-photo">
+          <div class="doctor-avatar">AP</div>
+          <span class="doctor-badge-img">Orthopedics</span>
+        </div>
+        <div class="doctor-info">
+          <h3>Dr. Anita Patel</h3>
+          <p class="doctor-specialty">Orthopedic Surgeon</p>
+          <div class="doctor-meta">
+            <span>🎓 MD, Mayo School</span>
+            <span>⏱ 14 yrs exp.</span>
+          </div>
+          <div class="doctor-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-text">4.8 (215 reviews)</span>
+          </div>
+          <a href="appointment.html" class="btn-book-sm">📅 Book Appointment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH NEWS -->
+<section class="news-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Health & Wellness</span>
+        <h2 class="section-title">Latest <span>Health</span> News</h2>
+      </div>
+      <a href="#" class="btn-link">All Articles →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card featured">
+        <div class="news-img-placeholder nc-1">🫀</div>
+        <div class="news-body">
+          <span class="news-cat">Cardiology Research</span>
+          <h3>Breakthrough in Heart Disease Prevention: New Study Reveals Key Biomarkers</h3>
+          <p>Mayo Clinic researchers have identified a set of novel biomarkers that can predict cardiovascular risk up to 10 years in advance, opening doors to earlier intervention strategies for at-risk patients worldwide.</p>
+          <div class="news-meta"><span>📅 March 1, 2026</span><span>⏱ 5 min read</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img-placeholder nc-2">🧠</div>
+        <div class="news-body">
+          <span class="news-cat">Neuroscience</span>
+          <h3>AI-Powered Tool Detects Alzheimer's 6 Years Earlier</h3>
+          <p>New diagnostic algorithm shows 94% accuracy in early detection.</p>
+          <div class="news-meta"><span>Feb 28, 2026</span><span>3 min</span></div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img-placeholder nc-3">🎗</div>
+        <div class="news-body">
+          <span class="news-cat">Oncology</span>
+          <h3>New Immunotherapy Protocol Shows Promising Results in Clinical Trials</h3>
+          <p>Phase III trials demonstrate remarkable response rates in solid tumors.</p>
+          <div class="news-meta"><span>Feb 25, 2026</span><span>4 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header text-center" style="display:block;text-align:center;margin-bottom:48px;">
+      <span class="section-label">Patient Stories</span>
+      <h2 class="section-title">Lives <span>Transformed</span></h2>
+      <p class="section-sub" style="margin:0 auto;">Hear from patients whose lives were changed by Mayo Clinic's exceptional care.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <p class="test-text">After years of being misdiagnosed, Mayo Clinic's team solved my complex case in two weeks. The integrated approach and world-class specialists gave me my life back.</p>
+        <div class="test-author">
+          <div class="test-avatar">SL</div>
+          <div>
+            <div class="name">Sarah L., 48</div>
+            <div class="role">Cardiac Patient · Rochester, MN</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <p class="test-text">The oncology team at Mayo Clinic didn't just treat my cancer — they treated me as a whole person. The compassion and expertise here is truly unmatched anywhere in the world.</p>
+        <div class="test-author">
+          <div class="test-avatar">DM</div>
+          <div>
+            <div class="name">David M., 62</div>
+            <div class="role">Cancer Survivor · Phoenix, AZ</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <p class="test-text">Flying in from abroad for my daughter's treatment was the best decision we ever made. The pediatric team's expertise and kindness made a frightening experience bearable.</p>
+        <div class="test-author">
+          <div class="test-avatar">YT</div>
+          <div>
+            <div class="name">Yuki T.</div>
+            <div class="role">Parent of Pediatric Patient · Tokyo, Japan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Ready to Take Control of Your Health?</h2>
+    <p>Request an appointment today and experience world-class care from our team of specialists.</p>
+    <a href="appointment.html" class="btn-white">📅 Book Your Appointment →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;">
+          <div class="logo-shield"></div>
+          <div class="logo-text">
+            <span>Mayo Clinic</span>
+            <span>Exceptional Care · Worldwide</span>
+          </div>
+        </div>
+        <p>Mayo Clinic is a nonprofit organization committed to clinical practice, education, and research, providing expert care to everyone who needs healing.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#">🐦</a>
+          <a class="social-btn" href="#">📘</a>
+          <a class="social-btn" href="#">📸</a>
+          <a class="social-btn" href="#">▶️</a>
+          <a class="social-btn" href="#">💼</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Patients & Visitors</h4>
+        <ul>
+          <li><a href="appointment.html">Request Appointment</a></li>
+          <li><a href="#">Patient Portal</a></li>
+          <li><a href="reception.html">Reception Corner</a></li>
+          <li><a href="#">Billing & Insurance</a></li>
+          <li><a href="#">International Patients</a></li>
+          <li><a href="#">Visitor Information</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Medical Care</h4>
+        <ul>
+          <li><a href="doctors.html">Find a Doctor</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="#">Clinical Trials</a></li>
+          <li><a href="#">Symptom Checker</a></li>
+          <li><a href="#">Health Library</a></li>
+          <li><a href="#">Drug & Supplement Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="about.html">About Mayo Clinic</a></li>
+          <li><a href="#">Research & Education</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Give to Mayo Clinic</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">News & Media</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mayo Foundation for Medical Education and Research (MFMER). All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Notice of Privacy Practices</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+</script>
+</body>
+</html>
